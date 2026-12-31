@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>SIM-BOSP SD Kecamatan Beji TA 2027</title>
   <style>
     * {
@@ -81,17 +84,25 @@
     <div class="spinner"></div>
     <p class="loader-title">Memuat SIM-BOSP SD Kecamatan Beji...</p>
     <p class="loader-sub">Menghubungkan ke server Google Apps Script. Jika halaman tidak muncul dalam beberapa detik, klik tombol di bawah.</p>
-    <a class="fallback-btn" href="https://script.google.com/macros/s/AKfycbxuR9y7653RRaPV5Yz_1DUfdmP3XPGv2eRqSpPsWWTK37OfwMUe7JQkjReUf8uxhlKm/exec">
+    <a class="fallback-btn" id="fallbackLink" href="https://script.google.com/macros/s/AKfycbxuR9y7653RRaPV5Yz_1DUfdmP3XPGv2eRqSpPsWWTK37OfwMUe7JQkjReUf8uxhlKm/exec">
       Buka Aplikasi Langsung
     </a>
   </div>
 
   <iframe
     id="gasFrame"
-    src="https://script.google.com/macros/s/AKfycbxuR9y7653RRaPV5Yz_1DUfdmP3XPGv2eRqSpPsWWTK37OfwMUe7JQkjReUf8uxhlKm/exec"
+    src="https://script.google.com/macros/s/AKfycbxuR9y7653RRaPV5Yz_1DUfdmP3XPGv2eRqSpPsWWTK37OfwMUe7JQkjReUf8uxhlKm/exec?v=2"
     allow="clipboard-write; fullscreen"
     loading="eager"
     onload="document.getElementById('loaderWrap').style.display='none';">
   </iframe>
+
+  <script>
+    // Pastikan iframe selalu memuat URL terbaru tanpa cache lama
+    const baseUrl = "https://script.google.com/macros/s/AKfycbxuR9y7653RRaPV5Yz_1DUfdmP3XPGv2eRqSpPsWWTK37OfwMUe7JQkjReUf8uxhlKm/exec";
+    const freshUrl = baseUrl + "?t=" + Date.now();
+    document.getElementById("gasFrame").src = freshUrl;
+    document.getElementById("fallbackLink").href = baseUrl;
+  </script>
 </body>
 </html>
